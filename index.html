@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Web3 Games Esports Dashboard 2026</title>
+<title>Web3 Games: Киберспорт и Аудитория 2026</title>
 <style>
 :root {
   --bg: #0a0e1a;
@@ -11,534 +11,558 @@
   --border: #1e2640;
   --accent: #6366f1;
   --accent2: #22c55e;
-  --accent3: #f59e0b;
   --text: #e2e8f0;
-  --text-dim: #94a3b8;
+  --dim: #94a3b8;
   --red: #ef4444;
   --green: #22c55e;
   --yellow: #f59e0b;
   --blue: #3b82f6;
   --purple: #8b5cf6;
+  --cyan: #06b6d4;
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, sans-serif; line-height: 1.6; }
-.container { max-width: 1400px; margin: 0 auto; padding: 20px; }
-h1 { font-size: 28px; margin-bottom: 8px; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.subtitle { color: var(--text-dim); margin-bottom: 24px; font-size: 14px; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Inter',-apple-system,system-ui,sans-serif; line-height:1.6; }
+.container { max-width:1440px; margin:0 auto; padding:20px; }
 
-/* Stats bar */
-.stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 24px; }
-.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
-.stat-card .number { font-size: 32px; font-weight: 700; }
-.stat-card .label { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+header { margin-bottom:28px; }
+h1 { font-size:30px; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:4px; }
+.subtitle { color:var(--dim); font-size:13px; }
 
-/* Filters */
-.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-.filter-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; transition: all .2s; }
-.filter-btn:hover, .filter-btn.active { background: var(--accent); border-color: var(--accent); }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:24px; }
+.stat { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center; transition:transform .15s,border-color .15s; }
+.stat:hover { transform:translateY(-2px); border-color:var(--accent); }
+.stat .n { font-size:32px; font-weight:700; }
+.stat .l { font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
 
-/* Charts grid */
-.charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
-.chart-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
-.chart-card h3 { font-size: 14px; color: var(--text-dim); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+.filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; align-items:center; }
+.filters label { font-size:12px; color:var(--dim); text-transform:uppercase; letter-spacing:.5px; margin-right:4px; }
+.fbtn { background:var(--card); border:1px solid var(--border); color:var(--text); padding:7px 14px; border-radius:8px; cursor:pointer; font-size:13px; transition:all .15s; user-select:none; }
+.fbtn:hover { border-color:var(--accent); }
+.fbtn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+.search-box { background:var(--card); border:1px solid var(--border); color:var(--text); padding:7px 14px; border-radius:8px; font-size:13px; width:200px; outline:none; }
+.search-box:focus { border-color:var(--accent); }
+.search-box::placeholder { color:var(--dim); }
 
-/* Bar chart */
-.bar-chart { display: flex; flex-direction: column; gap: 8px; }
-.bar-row { display: flex; align-items: center; gap: 8px; }
-.bar-label { width: 120px; font-size: 13px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-container { flex: 1; height: 24px; background: rgba(255,255,255,.05); border-radius: 4px; overflow: hidden; position: relative; }
-.bar-fill { height: 100%; border-radius: 4px; transition: width .6s ease; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-weight: 600; }
-.bar-value { font-size: 12px; width: 50px; text-align: right; color: var(--text-dim); }
+.charts { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
+.chart-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
+.chart-card h3 { font-size:13px; color:var(--dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:16px; }
 
-/* Donut chart (CSS) */
-.donut-container { display: flex; align-items: center; gap: 24px; }
-.donut { width: 160px; height: 160px; border-radius: 50%; position: relative; }
-.donut-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--card); width: 90px; height: 90px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.donut-center .num { font-size: 24px; font-weight: 700; }
-.donut-center .lbl { font-size: 10px; color: var(--text-dim); }
-.legend { display: flex; flex-direction: column; gap: 6px; }
-.legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
-.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+canvas { width:100%!important; height:auto!important; }
 
-/* Table */
-.table-section { margin-bottom: 24px; }
-.table-section h2 { font-size: 18px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-.block-badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
-.block-a { background: rgba(34,197,94,.15); color: var(--green); }
-.block-b { background: rgba(99,102,241,.15); color: var(--accent); }
+.section { margin-bottom:28px; }
+.section-header { display:flex; align-items:center; gap:10px; margin-bottom:12px; cursor:pointer; user-select:none; }
+.section-header h2 { font-size:18px; }
+.badge { font-size:11px; padding:3px 10px; border-radius:6px; font-weight:600; }
+.badge-a { background:rgba(34,197,94,.12); color:var(--green); }
+.badge-b { background:rgba(99,102,241,.12); color:var(--accent); }
+.collapse-icon { color:var(--dim); font-size:18px; transition:transform .2s; }
+.collapsed .collapse-icon { transform:rotate(-90deg); }
 
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th { background: rgba(99,102,241,.1); padding: 10px 8px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--text-dim); position: sticky; top: 0; }
-td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-tr:hover td { background: rgba(255,255,255,.02); }
+.table-wrap { overflow-x:auto; border-radius:10px; border:1px solid var(--border); }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { background:rgba(99,102,241,.08); padding:10px 8px; text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--dim); position:sticky; top:0; cursor:pointer; white-space:nowrap; user-select:none; }
+th:hover { color:var(--text); }
+th .sort-arrow { margin-left:4px; font-size:10px; }
+td { padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+tr { transition:background .1s; cursor:pointer; }
+tr:hover td { background:rgba(255,255,255,.02); }
+tr.hidden { display:none; }
 
-.esports-badge { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; }
-.esports-very-high { background: rgba(34,197,94,.2); color: #4ade80; }
-.esports-high { background: rgba(59,130,246,.2); color: #60a5fa; }
-.esports-medium { background: rgba(245,158,11,.2); color: #fbbf24; }
-.esports-low { background: rgba(239,68,68,.2); color: #f87171; }
+.game-link { color:var(--accent); text-decoration:none; font-weight:600; }
+.game-link:hover { text-decoration:underline; }
+.small { font-size:12px; color:var(--dim); max-width:280px; }
 
-.status-badge { padding: 2px 6px; border-radius: 4px; font-size: 11px; }
-.status-live { background: rgba(34,197,94,.15); color: var(--green); }
-.status-ea { background: rgba(245,158,11,.15); color: var(--yellow); }
-.status-beta { background: rgba(99,102,241,.15); color: var(--accent); }
-.status-alpha { background: rgba(139,92,246,.15); color: var(--purple); }
-.status-dev { background: rgba(148,163,184,.15); color: var(--text-dim); }
+.pill { padding:3px 8px; border-radius:5px; font-size:11px; font-weight:600; white-space:nowrap; display:inline-block; }
+.e-vh { background:rgba(34,197,94,.15); color:#4ade80; }
+.e-h { background:rgba(59,130,246,.15); color:#60a5fa; }
+.e-m { background:rgba(245,158,11,.15); color:#fbbf24; }
+.e-l { background:rgba(239,68,68,.15); color:#f87171; }
+.s-live { background:rgba(34,197,94,.12); color:var(--green); }
+.s-ea { background:rgba(245,158,11,.12); color:var(--yellow); }
+.s-beta { background:rgba(99,102,241,.12); color:var(--accent); }
+.s-alpha { background:rgba(139,92,246,.12); color:var(--purple); }
+.s-dev { background:rgba(148,163,184,.12); color:var(--dim); }
 
-.game-name { font-weight: 600; color: var(--text); }
-.game-name a { color: var(--accent); text-decoration: none; }
-.game-name a:hover { text-decoration: underline; }
-.audience-text { font-size: 12px; color: var(--text-dim); max-width: 250px; }
-.comment-text { font-size: 12px; color: var(--text-dim); max-width: 300px; }
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:100; justify-content:center; align-items:center; backdrop-filter:blur(4px); }
+.modal-overlay.show { display:flex; }
+.modal { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; max-width:640px; width:90%; max-height:80vh; overflow-y:auto; position:relative; }
+.modal h2 { font-size:20px; margin-bottom:4px; }
+.modal .close-btn { position:absolute; top:16px; right:16px; background:none; border:none; color:var(--dim); font-size:24px; cursor:pointer; line-height:1; }
+.modal .close-btn:hover { color:var(--text); }
+.modal-row { display:flex; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); }
+.modal-row:last-child { border:none; }
+.modal-key { font-size:12px; color:var(--dim); width:140px; flex-shrink:0; }
+.modal-val { font-size:13px; }
 
-/* Shut down section */
-.shutdown-section { background: rgba(239,68,68,.05); border: 1px solid rgba(239,68,68,.2); border-radius: 12px; padding: 16px; margin-bottom: 24px; }
-.shutdown-section h3 { color: var(--red); font-size: 14px; margin-bottom: 8px; }
-.shutdown-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
-.shutdown-item { font-size: 12px; color: var(--text-dim); padding: 4px 0; }
-.shutdown-item strong { color: var(--red); }
+.shutdown { background:rgba(239,68,68,.04); border:1px solid rgba(239,68,68,.15); border-radius:12px; padding:16px; margin-bottom:24px; }
+.shutdown h3 { color:var(--red); font-size:14px; margin-bottom:8px; }
+.shutdown-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:6px; }
+.shutdown-item { font-size:12px; color:var(--dim); }
+.shutdown-item strong { color:var(--red); }
 
-footer { text-align: center; color: var(--text-dim); font-size: 12px; padding: 20px 0; border-top: 1px solid var(--border); margin-top: 20px; }
+footer { text-align:center; color:var(--dim); font-size:11px; padding:20px 0; border-top:1px solid var(--border); margin-top:16px; }
 
-@media (max-width: 768px) {
-  .charts-grid { grid-template-columns: 1fr; }
-  .stats-bar { grid-template-columns: repeat(2, 1fr); }
-  table { font-size: 11px; }
-  td, th { padding: 6px 4px; }
+@media(max-width:768px) {
+  .charts { grid-template-columns:1fr; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .search-box { width:100%; }
 }
 </style>
 </head>
 <body>
 
 <div class="container">
-  <h1>Web3 Games: Esports & Audience Dashboard</h1>
-  <p class="subtitle">22 blockchain games analyzed | Data collected 2026-03-18 | Focus: competitive genres</p>
+<header>
+  <h1>Web3 Games: Киберспорт и Аудитория 2026</h1>
+  <p class="subtitle">22 блокчейн-игры | Данные от 18.03.2026 | Фокус: соревновательные жанры</p>
+</header>
 
-  <!-- Stats Bar -->
-  <div class="stats-bar">
-    <div class="stat-card">
-      <div class="number" style="color: var(--accent)">22</div>
-      <div class="label">Games Analyzed</div>
-    </div>
-    <div class="stat-card">
-      <div class="number" style="color: var(--green)">14</div>
-      <div class="label">Live / Early Access</div>
-    </div>
-    <div class="stat-card">
-      <div class="number" style="color: var(--blue)">8</div>
-      <div class="label">Upcoming 2026</div>
-    </div>
-    <div class="stat-card">
-      <div class="number" style="color: var(--yellow)">5</div>
-      <div class="label">Very High Esports</div>
-    </div>
-    <div class="stat-card">
-      <div class="number" style="color: var(--red)">5</div>
-      <div class="label">Shut Down in 2025</div>
-    </div>
-    <div class="stat-card">
-      <div class="number" style="color: var(--accent2)">$6M+</div>
-      <div class="label">Total Prize Pools</div>
-    </div>
-  </div>
-
-  <!-- Charts -->
-  <div class="charts-grid">
-    <!-- Esports Potential -->
-    <div class="chart-card">
-      <h3>Esports Potential Distribution</h3>
-      <div class="donut-container">
-        <div class="donut" style="background: conic-gradient(#4ade80 0deg 82deg, #60a5fa 82deg 180deg, #fbbf24 180deg 311deg, #f87171 311deg 360deg);">
-          <div class="donut-center">
-            <div class="num">22</div>
-            <div class="lbl">games</div>
-          </div>
-        </div>
-        <div class="legend">
-          <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div> Very High (5)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#60a5fa"></div> High (8)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#fbbf24"></div> Medium (8)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div> Low (1)</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Genre Distribution -->
-    <div class="chart-card">
-      <h3>Genre Distribution</h3>
-      <div class="bar-chart">
-        <div class="bar-row">
-          <div class="bar-label">TCG / Card</div>
-          <div class="bar-container"><div class="bar-fill" style="width:100%;background:var(--accent)">6</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">Battle Royale</div>
-          <div class="bar-container"><div class="bar-fill" style="width:50%;background:var(--green)">3</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">MOBA</div>
-          <div class="bar-container"><div class="bar-fill" style="width:50%;background:var(--yellow)">3</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">FPS / Shooter</div>
-          <div class="bar-container"><div class="bar-fill" style="width:50%;background:var(--red)">3</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">MMO / RPG</div>
-          <div class="bar-container"><div class="bar-fill" style="width:67%;background:var(--purple)">4</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">Auto-battler</div>
-          <div class="bar-container"><div class="bar-fill" style="width:17%;background:var(--blue)">1</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">Platform</div>
-          <div class="bar-container"><div class="bar-fill" style="width:33%;background:#94a3b8">2</div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Blockchain Distribution -->
-    <div class="chart-card">
-      <h3>Blockchain Distribution</h3>
-      <div class="bar-chart">
-        <div class="bar-row">
-          <div class="bar-label">Ethereum/L2s</div>
-          <div class="bar-container"><div class="bar-fill" style="width:100%;background:var(--accent)">7</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">Avalanche</div>
-          <div class="bar-container"><div class="bar-fill" style="width:57%;background:var(--red)">4</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">Ronin</div>
-          <div class="bar-container"><div class="bar-fill" style="width:43%;background:var(--blue)">3</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">Solana</div>
-          <div class="bar-container"><div class="bar-fill" style="width:29%;background:var(--green)">2</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">Hive</div>
-          <div class="bar-container"><div class="bar-fill" style="width:14%;background:var(--yellow)">1</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">Sui</div>
-          <div class="bar-container"><div class="bar-fill" style="width:14%;background:var(--purple)">1</div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Top by Audience -->
-    <div class="chart-card">
-      <h3>Top Games by Daily Active Users</h3>
-      <div class="bar-chart">
-        <div class="bar-row">
-          <div class="bar-label">Pixels</div>
-          <div class="bar-container"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,var(--accent),var(--green))">1M+ DAU</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">Off The Grid</div>
-          <div class="bar-container"><div class="bar-fill" style="width:57%;background:linear-gradient(90deg,var(--green),var(--yellow))">571K DAU</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">Splinterlands</div>
-          <div class="bar-container"><div class="bar-fill" style="width:14%;background:var(--yellow)">141K UAW</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">Axie Infinity</div>
-          <div class="bar-container"><div class="bar-fill" style="width:13%;background:var(--blue)">88-129K</div></div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">Evermoon</div>
-          <div class="bar-container"><div class="bar-fill" style="width:1.2%;background:var(--purple)">11.3K</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Block A Table -->
-  <div class="table-section">
-    <h2><span class="block-badge block-a">BLOCK A</span> Live Games with Audience</h2>
-    <div style="overflow-x:auto">
-    <table>
-      <thead>
-        <tr>
-          <th>Game</th>
-          <th>Status</th>
-          <th>Audience</th>
-          <th>Genre</th>
-          <th>Blockchain</th>
-          <th>Esports</th>
-          <th>Tournaments</th>
-          <th>Comment</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="game-name"><a href="https://gameoffthegrid.com" target="_blank">Off The Grid</a></td>
-          <td><span class="status-badge status-ea">Early Access</span></td>
-          <td class="audience-text">14M+ users; 571K DAU; Steam 7.6K online</td>
-          <td>Battle Royale / Extraction</td>
-          <td>Avalanche (GUNZ)</td>
-          <td><span class="esports-badge esports-very-high">Very High</span></td>
-          <td>No formal tournaments yet</td>
-          <td class="comment-text">Only AAA Web3 game on consoles. 150-player BR. Cross-play. Neil Blomkamp directed.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://parallel.life" target="_blank">Parallel TCG</a></td>
-          <td><span class="status-badge status-live">Live</span></td>
-          <td class="audience-text">~5K DAU est.; PRIME $4-7M daily vol</td>
-          <td>TCG</td>
-          <td>Ethereum / Base</td>
-          <td><span class="esports-badge esports-very-high">Very High</span></td>
-          <td>League S2: $75K Majors. WC: $500K. ~$4M total</td>
-          <td class="comment-text">Best esports infrastructure in Web3. Full league with Majors/Minors/Opens.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://www.pixels.xyz" target="_blank">Pixels</a></td>
-          <td><span class="status-badge status-live">Live</span></td>
-          <td class="audience-text">1M+ DAU; #1 blockchain game by players</td>
-          <td>Farming MMO</td>
-          <td>Ronin</td>
-          <td><span class="esports-badge esports-low">Low</span></td>
-          <td>None (social/farming)</td>
-          <td class="comment-text">Largest Web3 game by DAU. Not competitive but shows Web3 scale.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://splinterlands.com" target="_blank">Splinterlands</a></td>
-          <td><span class="status-badge status-live">Live</span></td>
-          <td class="audience-text">141K UAW/30d; peak 350K DAU (2022)</td>
-          <td>TCG / Auto-battler</td>
-          <td>Hive</td>
-          <td><span class="esports-badge esports-medium">Medium</span></td>
-          <td>Ranked leagues, seasonal tournaments</td>
-          <td class="comment-text">Veteran Web3 TCG. Still one of the most active by wallet count.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://axieinfinity.com" target="_blank">Axie Infinity</a></td>
-          <td><span class="status-badge status-live">Live</span></td>
-          <td class="audience-text">88-129K DAU; peak 2.7M (2021)</td>
-          <td>PvP / TCG / Auto-battler</td>
-          <td>Ronin / Ethereum</td>
-          <td><span class="esports-badge esports-medium">Medium</span></td>
-          <td>Seasonal, Axie World Cup planned</td>
-          <td class="comment-text">P2E pioneer. 90%+ decline from peak but iconic brand. IP expansion underway.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://www.shrapnel.com" target="_blank">Shrapnel</a></td>
-          <td><span class="status-badge status-ea">EA (Mar 12, 2026)</span></td>
-          <td class="audience-text">Steam: ~250 peak; 39% positive reviews</td>
-          <td>FPS (4v4 Extraction)</td>
-          <td>Avalanche</td>
-          <td><span class="esports-badge esports-medium">Medium*</span></td>
-          <td>None yet</td>
-          <td class="comment-text">UE5 extraction shooter. Rough EA launch. $37M+ raised. 4v4 ideal for esports if fixed.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://www.wildcardgame.com" target="_blank">Wildcard</a></td>
-          <td><span class="status-badge status-ea">Early Access</span></td>
-          <td class="audience-text">75K wishlists; DAU not disclosed</td>
-          <td>MOBA / Card Arena</td>
-          <td>Separate Web3 metagame</td>
-          <td><span class="esports-badge esports-very-high">Very High</span></td>
-          <td>Fantasy League, Season 1, Thousands platform</td>
-          <td class="comment-text">Built as esports title from day 1. $46M funding. MOBA+TCG hybrid. Unique model.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://illuvium.io" target="_blank">Illuvium</a></td>
-          <td><span class="status-badge status-beta">Open Beta</span></td>
-          <td class="audience-text">Low DAU (10-50 queue); traffic +68% MoM</td>
-          <td>Auto-battler / RPG</td>
-          <td>Ethereum / IMX</td>
-          <td><span class="esports-badge esports-high">High</span></td>
-          <td>IPL Pro League, Risk-to-Earn Deathmatch dev</td>
-          <td class="comment-text">AAA auto-battler. Pro League exists. Treasury shrinking. MMO playtest mid-2026.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://godsunchained.com" target="_blank">Gods Unchained</a></td>
-          <td><span class="status-badge status-live">Live</span></td>
-          <td class="audience-text">~107 DAU wallets; $178M+ cards traded</td>
-          <td>TCG</td>
-          <td>Ethereum / IMX</td>
-          <td><span class="esports-badge esports-medium">Medium</span></td>
-          <td>Weekend Ranked, seasonal</td>
-          <td class="comment-text">Hearthstone-quality TCG. Ex-MTG:Arena director. Very low DAU despite quality.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://citizenconflict.com" target="_blank">Citizen Conflict</a></td>
-          <td><span class="status-badge status-ea">Early Access</span></td>
-          <td class="audience-text">200K+ ecosystem users; 30+ guilds</td>
-          <td>Hero Shooter (5v5)</td>
-          <td>ETH / BNB (TOY Chain)</td>
-          <td><span class="esports-badge esports-high">High</span></td>
-          <td>$10K first Web3 esports tournament</td>
-          <td class="comment-text">UE5 hero shooter. Viewers influence matches (Hunger Games). Wallet abstraction.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://evermoon.games" target="_blank">Evermoon</a></td>
-          <td><span class="status-badge status-live">Live</span></td>
-          <td class="audience-text">11.3K DAU (+832% growth)</td>
-          <td>MOBA (5v5)</td>
-          <td>N/A</td>
-          <td><span class="esports-badge esports-high">High</span></td>
-          <td>No tournaments yet</td>
-          <td class="comment-text">Explosive growth MOBA. Mobile-first. If growth continues = first major Web3 MOBA.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://sorare.com" target="_blank">Sorare</a></td>
-          <td><span class="status-badge status-live">Live</span></td>
-          <td class="audience-text">Largest Web3 fantasy sports platform</td>
-          <td>Fantasy Sports / Card</td>
-          <td>Ethereum (StarkEx)</td>
-          <td><span class="esports-badge esports-medium">Medium</span></td>
-          <td>Weekly tournaments, ETH prizes</td>
-          <td class="comment-text">NBA, MLB, Premier League licenses. $680M raised ($4.3B valuation).</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://cambriagame.com" target="_blank">Cambria: Duel Arena</a></td>
-          <td><span class="status-badge status-live">Live</span></td>
-          <td class="audience-text">66 DAU wallets; $24.3K/24h vol</td>
-          <td>PvP MMORPG / Arena</td>
-          <td>Ronin</td>
-          <td><span class="esports-badge esports-high">High</span></td>
-          <td>$1.7M Season 3 prize pool</td>
-          <td class="comment-text">Risk-to-earn PvP. Largest Web3 MMORPG prize pool. Hardcore niche.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://bigtime.gg" target="_blank">Big Time</a></td>
-          <td><span class="status-badge status-beta">Open Beta</span></td>
-          <td class="audience-text">DAU not disclosed; Android launched</td>
-          <td>Action RPG / MMO</td>
-          <td>Ethereum</td>
-          <td><span class="esports-badge esports-medium">Medium</span></td>
-          <td>None</td>
-          <td class="comment-text">Action RPG with time-travel. $21M+ raised. Android expands reach.</td>
-        </tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-
-  <!-- Block B Table -->
-  <div class="table-section">
-    <h2><span class="block-badge block-b">BLOCK B</span> Releasing / Growing in 2026</h2>
-    <div style="overflow-x:auto">
-    <table>
-      <thead>
-        <tr>
-          <th>Game</th>
-          <th>Status</th>
-          <th>Audience / Signals</th>
-          <th>Genre</th>
-          <th>Blockchain</th>
-          <th>Esports</th>
-          <th>Key Info</th>
-          <th>Comment</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="game-name"><a href="https://evefrontier.com" target="_blank">EVE Frontier</a></td>
-          <td><span class="status-badge status-alpha">Alpha Test</span></td>
-          <td class="audience-text">~2K DAU in tests; EVE IP = millions</td>
-          <td>PvP Sandbox MMO</td>
-          <td>Sui</td>
-          <td><span class="esports-badge esports-very-high">Very High</span></td>
-          <td>CCP Games, $40M invested</td>
-          <td class="comment-text">Blockchain spinoff of EVE Online. 20+ years of PvP heritage. Launch late 2026.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://maplestoryn.nexon.com" target="_blank">MapleStory Universe</a></td>
-          <td><span class="status-badge status-beta">Closed Beta</span></td>
-          <td class="audience-text">1.7M+ NFTs minted; 300K in 12 hours</td>
-          <td>MMORPG</td>
-          <td>Avalanche (Henesys L1)</td>
-          <td><span class="esports-badge esports-medium">Medium</span></td>
-          <td>Nexon $100M budget, 12+ apps Q1 2026</td>
-          <td class="comment-text">Nexon's $100M Web3 bet. Iconic brand. Henesys custom L1. Massive Asian audience.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://staratlas.com" target="_blank">Star Atlas</a></td>
-          <td><span class="status-badge status-alpha">Alpha (SAGE Labs)</span></td>
-          <td class="audience-text">~1.5K DAU; $220M+ revenue claimed</td>
-          <td>Space MMO / Strategy / FPS</td>
-          <td>Solana</td>
-          <td><span class="esports-badge esports-high">High</span></td>
-          <td>HoloSim $25K prizes</td>
-          <td class="comment-text">UE5 space MMO. $220M revenue without VC. AAA version in development.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://mightandmagic.ubi.com" target="_blank">Might & Magic: Fates</a></td>
-          <td><span class="status-badge status-dev">In Development</span></td>
-          <td class="audience-text">P2E Score 1405 (+26.6%)</td>
-          <td>TCG / PvP</td>
-          <td>Immutable X</td>
-          <td><span class="esports-badge esports-high">High</span></td>
-          <td>Ubisoft AAA publisher</td>
-          <td class="comment-text">Ubisoft TCG on Might & Magic IP. AAA publisher credibility. Mobile planned.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://matr1x.io" target="_blank">Matr1x Fire</a></td>
-          <td><span class="status-badge status-alpha">Alpha</span></td>
-          <td class="audience-text">Closed tests; Asia focus</td>
-          <td>FPS / Mobile Shooter</td>
-          <td>N/A</td>
-          <td><span class="esports-badge esports-high">High</span></td>
-          <td>Mobile-first FPS, Asian market</td>
-          <td class="comment-text">Mobile FPS for Asia's massive market (PUBG Mobile audience).</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://herolanewars.com" target="_blank">Hero Lane Wars</a></td>
-          <td><span class="status-badge status-alpha">Alpha</span></td>
-          <td class="audience-text">P2E Score 1781 (#4 on PlayToEarn)</td>
-          <td>MOBA / Tower Defense</td>
-          <td>Solana</td>
-          <td><span class="esports-badge esports-high">High</span></td>
-          <td>Mobile + MOBA mechanics</td>
-          <td class="comment-text">MOBA+TD hybrid on Solana. High P2E score. Mobile-first with strategic depth.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://www.elympics.ai" target="_blank">Elympics</a></td>
-          <td><span class="status-badge status-live">Platform Live</span></td>
-          <td class="audience-text">Infrastructure platform</td>
-          <td>Competitive Platform</td>
-          <td>N/A</td>
-          <td><span class="esports-badge esports-very-high">Very High</span></td>
-          <td>All-in-one Web3 esports infra</td>
-          <td class="comment-text">Build, host, monetize competitive Web3 games. Zero-sum token economies.</td>
-        </tr>
-        <tr>
-          <td class="game-name"><a href="https://callofmyth.com" target="_blank">Call of Myth</a></td>
-          <td><span class="status-badge status-live">Live / Tournament</span></td>
-          <td class="audience-text">$1M tournament drew attention</td>
-          <td>TCG / Card Battler</td>
-          <td>Immutable zkEVM</td>
-          <td><span class="esports-badge esports-high">High</span></td>
-          <td>$1M free-entry tournament (Web3 record)</td>
-          <td class="comment-text">Record-setting $1M free tournament. Gas-free on Immutable zkEVM. Merit-based.</td>
-        </tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-
-  <!-- Shut down games -->
-  <div class="shutdown-section">
-    <h3>Shut Down in 2025 (Excluded from Analysis)</h3>
-    <div class="shutdown-list">
-      <div class="shutdown-item"><strong>Nyan Heroes</strong> — Solana FPS, 1M+ players, funding issues (May 2025)</div>
-      <div class="shutdown-item"><strong>DEADROP</strong> — Midnight Society, studio closed (Jan 2025)</div>
-      <div class="shutdown-item"><strong>Ember Sword</strong> — MMORPG, financial headwinds (2025)</div>
-      <div class="shutdown-item"><strong>Champions Ascension</strong> — Crypto crash casualty (2025)</div>
-      <div class="shutdown-item"><strong>Blast Royale</strong> — Battle Royale, funding issues (2025)</div>
-    </div>
-  </div>
-
-  <footer>
-    Data collected 2026-03-18 | Sources: DappRadar, SteamDB, ActivePlayer.io, PlayToEarn, GAM3S.GG, BlockchainGamer.biz, EsportsInsider
-  </footer>
+<div class="stats">
+  <div class="stat"><div class="n" style="color:var(--accent)">22</div><div class="l">Игр проанализировано</div></div>
+  <div class="stat"><div class="n" style="color:var(--green)">14</div><div class="l">Live / Early Access</div></div>
+  <div class="stat"><div class="n" style="color:var(--blue)">8</div><div class="l">Выходят в 2026</div></div>
+  <div class="stat"><div class="n" style="color:var(--yellow)">5</div><div class="l">Очень высокий киберспорт</div></div>
+  <div class="stat"><div class="n" style="color:var(--red)">5</div><div class="l">Закрылись в 2025</div></div>
+  <div class="stat"><div class="n" style="color:var(--accent2)">$6M+</div><div class="l">Призовые пулы</div></div>
 </div>
 
+<div class="filters">
+  <label>Блок:</label>
+  <div class="fbtn active" data-filter="block" data-val="all">Все</div>
+  <div class="fbtn" data-filter="block" data-val="A">Live</div>
+  <div class="fbtn" data-filter="block" data-val="B">2026</div>
+  <span style="width:12px"></span>
+  <label>Киберспорт:</label>
+  <div class="fbtn active" data-filter="esports" data-val="all">Все</div>
+  <div class="fbtn" data-filter="esports" data-val="vh">Очень высокий</div>
+  <div class="fbtn" data-filter="esports" data-val="h">Высокий</div>
+  <div class="fbtn" data-filter="esports" data-val="m">Средний</div>
+  <span style="width:12px"></span>
+  <input type="text" class="search-box" id="searchBox" placeholder="Поиск по названию...">
+</div>
+
+<div class="charts">
+  <div class="chart-card">
+    <h3>Распределение по киберспорт-потенциалу</h3>
+    <canvas id="chartEsports" height="200"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Топ игр по аудитории (DAU)</h3>
+    <canvas id="chartAudience" height="200"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Распределение по жанрам</h3>
+    <canvas id="chartGenre" height="200"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Распределение по блокчейнам</h3>
+    <canvas id="chartChain" height="200"></canvas>
+  </div>
+</div>
+
+<div class="section" id="sectionA">
+  <div class="section-header" onclick="toggleSection('sectionA')">
+    <span class="collapse-icon">&#9660;</span>
+    <span class="badge badge-a">БЛОК A</span>
+    <h2>Живые игры с аудиторией</h2>
+  </div>
+  <div class="section-body">
+    <div class="table-wrap">
+    <table id="tableA">
+      <thead><tr>
+        <th data-col="0">Игра <span class="sort-arrow"></span></th>
+        <th data-col="1">Статус <span class="sort-arrow"></span></th>
+        <th data-col="2">Аудитория <span class="sort-arrow"></span></th>
+        <th data-col="3">Жанр <span class="sort-arrow"></span></th>
+        <th data-col="4">Блокчейн <span class="sort-arrow"></span></th>
+        <th data-col="5">Киберспорт <span class="sort-arrow"></span></th>
+        <th data-col="6">Турниры / Призовые <span class="sort-arrow"></span></th>
+        <th data-col="7">Комментарий <span class="sort-arrow"></span></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="sectionB">
+  <div class="section-header" onclick="toggleSection('sectionB')">
+    <span class="collapse-icon">&#9660;</span>
+    <span class="badge badge-b">БЛОК B</span>
+    <h2>Релизятся / усиливаются в 2026</h2>
+  </div>
+  <div class="section-body">
+    <div class="table-wrap">
+    <table id="tableB">
+      <thead><tr>
+        <th data-col="0">Игра <span class="sort-arrow"></span></th>
+        <th data-col="1">Статус <span class="sort-arrow"></span></th>
+        <th data-col="2">Аудитория / Сигналы <span class="sort-arrow"></span></th>
+        <th data-col="3">Жанр <span class="sort-arrow"></span></th>
+        <th data-col="4">Блокчейн <span class="sort-arrow"></span></th>
+        <th data-col="5">Киберспорт <span class="sort-arrow"></span></th>
+        <th data-col="6">Ключевое <span class="sort-arrow"></span></th>
+        <th data-col="7">Комментарий <span class="sort-arrow"></span></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<div class="shutdown">
+  <h3>Закрылись в 2025 (исключены из анализа)</h3>
+  <div class="shutdown-grid">
+    <div class="shutdown-item"><strong>Nyan Heroes</strong> &mdash; Solana FPS, 1M+ игроков, нет финансирования (май 2025)</div>
+    <div class="shutdown-item"><strong>DEADROP</strong> &mdash; Midnight Society, студия закрыта (янв 2025)</div>
+    <div class="shutdown-item"><strong>Ember Sword</strong> &mdash; MMORPG, финансовые проблемы (2025)</div>
+    <div class="shutdown-item"><strong>Champions Ascension</strong> &mdash; крах крипто-гейминга (2025)</div>
+    <div class="shutdown-item"><strong>Blast Royale</strong> &mdash; Battle Royale, нет финансирования (2025)</div>
+  </div>
+</div>
+
+<footer>Данные собраны 18.03.2026 | Источники: DappRadar, SteamDB, ActivePlayer.io, PlayToEarn, GAM3S.GG, BlockchainGamer.biz, EsportsInsider</footer>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const games = [
+  {block:"A",name:"Off The Grid",url:"https://gameoffthegrid.com",status:"Early Access",sc:"s-ea",
+   aud:"14M+ пользователей; 571K DAU; Steam 7.6K online; 2.5M транзакций/день",dau:571000,
+   genre:"Battle Royale / Extraction",chain:"Avalanche (GUNZ)",
+   esp:"Очень высокий",ec:"e-vh",ek:"vh",
+   tourn:"Формальных турниров пока нет, но AAA-уровень создаёт базу",
+   mobile:"Нет",token:"GUN",dev:"Gunzilla Games",invest:"Крупные раунды (не раскрыты)",
+   plat:"PC (Steam/Epic), PS5, Xbox Series X/S, GeForce NOW",
+   comm:"Единственная AAA Web3 игра на консолях. 150 игроков BR. Режиссёр Нил Бломкамп. Кроссплей."},
+  {block:"A",name:"Parallel TCG",url:"https://parallel.life",status:"Live",sc:"s-live",
+   aud:"~5K DAU (оценка); PRIME $4-7M daily volume",dau:5000,
+   genre:"TCG",chain:"Ethereum / Base",
+   esp:"Очень высокий",ec:"e-vh",ek:"vh",
+   tourn:"League S2: Majors $75K, WC $500K. ~$4M суммарно",
+   mobile:"iOS/Android Q1 2026",token:"PRIME",dev:"Parallel Studios (Echelon)",invest:"Не раскрыто",
+   plat:"PC, Mobile (Q1 2026)",
+   comm:"Лучшая киберспорт-инфраструктура в Web3. Полноценная лига Majors/Minors/Opens."},
+  {block:"A",name:"Pixels",url:"https://www.pixels.xyz",status:"Live",sc:"s-live",
+   aud:"1M+ DAU (март 2026); #1 по числу игроков",dau:1000000,
+   genre:"Farming MMO",chain:"Ronin",
+   esp:"Низкий",ec:"e-l",ek:"l",
+   tourn:"Нет — farming/social формат",
+   mobile:"Web (мобильный браузер)",token:"PIXEL",dev:"Pixels Inc.",invest:"Не раскрыто",
+   plat:"Web (все платформы)",
+   comm:"Крупнейшая Web3 игра по DAU. Не соревновательная, но показывает масштаб Web3 гейминга."},
+  {block:"A",name:"Splinterlands",url:"https://splinterlands.com",status:"Live",sc:"s-live",
+   aud:"141K UAW/30 дней; пик 350K DAU (2022)",dau:141000,
+   genre:"TCG / Auto-battler",chain:"Hive",
+   esp:"Средний",ec:"e-m",ek:"m",
+   tourn:"Ранкед-лиги, сезонные турниры, SPS стейкинг",
+   mobile:"iOS, Android, Web",token:"SPS, DEC",dev:"Splinterlands LLC",invest:"Не раскрыто",
+   plat:"Web, Mobile app",
+   comm:"Ветеран Web3 TCG. 141K UAW — один из лидеров по активности."},
+  {block:"A",name:"Axie Infinity",url:"https://axieinfinity.com",status:"Live",sc:"s-live",
+   aud:"88-129K DAU; 1.5M зарег.; пик 2.7M DAU (2021)",dau:129000,
+   genre:"PvP / TCG / Auto-battler",chain:"Ronin / Ethereum",
+   esp:"Средний",ec:"e-m",ek:"m",
+   tourn:"Сезонные турниры, Axie World Cup в планах",
+   mobile:"Android, iOS",token:"AXS, SLP",dev:"Sky Mavis",invest:"$150M+ (a16z)",
+   plat:"PC, Mobile, Web",
+   comm:"Пионер P2E. Аудитория упала на 90%+. Расширение IP: racing, fighting, MMORPG."},
+  {block:"A",name:"Shrapnel",url:"https://www.shrapnel.com",status:"EA (12.03.2026)",sc:"s-ea",
+   aud:"Steam: пик ~250; 39% положительных (Mostly Negative)",dau:250,
+   genre:"FPS (4v4 Extraction)",chain:"Avalanche (subnet)",
+   esp:"Высокий*",ec:"e-m",ek:"h",
+   tourn:"Нет",
+   mobile:"Нет",token:"SHRAP",dev:"Neon Machine",invest:"$37M+",
+   plat:"PC (Steam)",
+   comm:"UE5 extraction shooter. Тяжёлый запуск. UGC: минт NFT. 4v4 идеален для киберспорта если исправят."},
+  {block:"A",name:"Wildcard",url:"https://www.wildcardgame.com",status:"Early Access",sc:"s-ea",
+   aud:"75K wishlists; DAU не раскрыт",dau:0,
+   genre:"MOBA / Card Arena",chain:"Web3 metagame (Wildclash)",
+   esp:"Очень высокий",ec:"e-vh",ek:"vh",
+   tourn:"Fantasy League, Season 1, платформа Thousands",
+   mobile:"Нет",token:"WC (airlock)",dev:"Playful Studios",invest:"$46M",
+   plat:"PC (Steam)",
+   comm:"Строится как киберспорт-тайтл. Web2 + Web3 metagame. MOBA+TCG гибрид."},
+  {block:"A",name:"Illuvium",url:"https://illuvium.io",status:"Open Beta",sc:"s-beta",
+   aud:"Малый DAU (10-50 в очереди); трафик +68% MoM",dau:50,
+   genre:"Auto-battler / RPG",chain:"Ethereum / IMX",
+   esp:"Высокий",ec:"e-h",ek:"h",
+   tourn:"IPL Pro League, Risk-to-Earn Deathmatch в разработке",
+   mobile:"Нет",token:"ILV",dev:"Illuvium DAO",invest:"Treasury: $4.9M",
+   plat:"PC, Mac",
+   comm:"AAA auto-battler. IPL Pro League. Patch 0.4.2: 40 линеек оружия. Treasury тает."},
+  {block:"A",name:"Gods Unchained",url:"https://godsunchained.com",status:"Live",sc:"s-live",
+   aud:"~107 DAU кошельков; GODS $8-12M daily vol",dau:107,
+   genre:"TCG",chain:"Ethereum / IMX",
+   esp:"Средний",ec:"e-m",ek:"m",
+   tourn:"Weekend Ranked, ранкед-сезоны",
+   mobile:"Android, iOS",token:"GODS",dev:"Immutable",invest:"Immutable: $200M+",
+   plat:"PC, Web, Mobile",
+   comm:"Качественная TCG уровня Hearthstone. Ex-MTG:Arena директор. DAU катастрофически упал."},
+  {block:"A",name:"Citizen Conflict",url:"https://citizenconflict.com",status:"Early Access",sc:"s-ea",
+   aud:"200K+ экосистема; 30+ гильдий",dau:0,
+   genre:"Hero Shooter (5v5)",chain:"ETH / BNB (TOY Chain)",
+   esp:"Высокий",ec:"e-h",ek:"h",
+   tourn:"$10K — первый Web3 киберспорт-турнир QORPO",
+   mobile:"Нет",token:"QORPO",dev:"QORPO Game Studio (90+ чел)",invest:"Не раскрыто",
+   plat:"PC (Epic Games Store)",
+   comm:"UE5 hero shooter. Зрители влияют на матчи (Hunger Games). Wallet abstraction."},
+  {block:"A",name:"Evermoon",url:"https://evermoon.games",status:"Live",sc:"s-live",
+   aud:"11.3K DAU (+832% рост)",dau:11300,
+   genre:"MOBA (5v5)",chain:"N/A",
+   esp:"Высокий",ec:"e-h",ek:"h",
+   tourn:"Нет данных",
+   mobile:"Да (основная)",token:"N/A",dev:"Evermoon Games",invest:"Не раскрыто",
+   plat:"Mobile",
+   comm:"Взрывной рост DAU (+832%). MOBA — доказанный киберспорт. Мобильный формат."},
+  {block:"A",name:"Sorare",url:"https://sorare.com",status:"Live",sc:"s-live",
+   aud:"Крупнейшая Web3 fantasy sports платформа",dau:0,
+   genre:"Fantasy Sports / Card",chain:"Ethereum (StarkEx)",
+   esp:"Средний",ec:"e-m",ek:"m",
+   tourn:"Еженедельные турниры, призы в ETH",
+   mobile:"iOS, Android",token:"Нет",dev:"Sorare",invest:"$680M (SoftBank, $4.3B)",
+   plat:"Web, iOS, Android",
+   comm:"Лицензии NBA, MLB, Premier League. $680M инвестиций. Fantasy формат."},
+  {block:"A",name:"Cambria: Duel Arena",url:"https://cambriagame.com",status:"Live",sc:"s-live",
+   aud:"66 DAU кошельков; $24.3K/24ч",dau:66,
+   genre:"PvP MMORPG / Arena",chain:"Ronin",
+   esp:"Высокий",ec:"e-h",ek:"h",
+   tourn:"$1.7M призовой пул Season 3",
+   mobile:"Нет",token:"N/A",dev:"N/A",invest:"Не раскрыто",
+   plat:"PC, Web",
+   comm:"Risk-to-earn PvP. $1.7M призовой пул — крупнейший среди Web3 MMORPG."},
+  {block:"A",name:"Big Time",url:"https://bigtime.gg",status:"Open Beta",sc:"s-beta",
+   aud:"DAU не раскрыт; Android запущен",dau:0,
+   genre:"Action RPG / MMO",chain:"Ethereum",
+   esp:"Средний",ec:"e-m",ek:"m",
+   tourn:"Нет",
+   mobile:"Android",token:"BIGTIME",dev:"Big Time Studios",invest:"$21M+",
+   plat:"PC, Android",
+   comm:"Action RPG с time-travel. $21M+ привлечено. Android расширяет охват."},
+  {block:"B",name:"EVE Frontier",url:"https://evefrontier.com",status:"Alpha / Тест",sc:"s-alpha",
+   aud:"~2K DAU в тестах; EVE IP = миллионы",dau:2000,
+   genre:"PvP Sandbox MMO",chain:"Sui",
+   esp:"Очень высокий",ec:"e-vh",ek:"vh",
+   tourn:"EVE Online: 20+ лет PvP, Alliance Tournaments",
+   mobile:"Нет",token:"N/A",dev:"CCP Games",invest:"$40M",
+   plat:"PC",
+   comm:"Блокчейн-спинофф EVE Online. CCP Games — AAA. Запуск конец 2026."},
+  {block:"B",name:"MapleStory Universe",url:"https://maplestoryn.nexon.com",status:"Closed Beta",sc:"s-beta",
+   aud:"1.7M+ NFT заминтчено; 300K за 12 часов",dau:0,
+   genre:"MMORPG",chain:"Avalanche (Henesys L1)",
+   esp:"Средний",ec:"e-m",ek:"m",
+   tourn:"Киберспорт не анонсирован; Guild Wars возможны",
+   mobile:"12+ приложений Q1 2026",token:"NXPC",dev:"Nexpace (Nexon)",invest:"$100M от Nexon",
+   plat:"PC, Mobile/Web (12+ apps)",
+   comm:"Nexon $100M бюджет. Культовый бренд. 1.7M минтов. Henesys L1 на Avalanche."},
+  {block:"B",name:"Star Atlas",url:"https://staratlas.com",status:"Alpha (SAGE Labs)",sc:"s-alpha",
+   aud:"~1.5K DAU; $220M+ выручки",dau:1500,
+   genre:"Space MMO / Strategy / FPS",chain:"Solana",
+   esp:"Высокий",ec:"e-h",ek:"h",
+   tourn:"HoloSim S2: $25K в ассетах",
+   mobile:"Нет",token:"ATLAS, POLIS",dev:"ATMTA Inc.",invest:"$220M+ revenue (без VC)",
+   plat:"PC",
+   comm:"UE5 космическая MMO. $220M без VC. AAA-версия в разработке."},
+  {block:"B",name:"Might & Magic: Fates",url:"https://mightandmagic.ubi.com",status:"В разработке",sc:"s-dev",
+   aud:"P2E Score 1405 (+26.6%); пре-регистрация",dau:0,
+   genre:"TCG / PvP",chain:"Immutable X",
+   esp:"Высокий",ec:"e-h",ek:"h",
+   tourn:"Ожидаются после запуска",
+   mobile:"Android, iOS (план.)",token:"N/A",dev:"Ubisoft",invest:"Ubisoft (AAA)",
+   plat:"PC, Mobile (план.)",
+   comm:"TCG от Ubisoft на IP Might & Magic. AAA издатель + культовая франшиза."},
+  {block:"B",name:"Matr1x Fire",url:"https://matr1x.io",status:"Alpha",sc:"s-alpha",
+   aud:"Закрытые тесты; фокус на Азию",dau:0,
+   genre:"FPS / Mobile Shooter",chain:"N/A",
+   esp:"Высокий",ec:"e-h",ek:"h",
+   tourn:"Ожидаются",
+   mobile:"Да (основная)",token:"FIRE",dev:"Matr1x",invest:"Не раскрыто",
+   plat:"Mobile, PC",
+   comm:"Мобильный FPS для Азии. PUBG Mobile аудитория. Огромный потенциал."},
+  {block:"B",name:"Hero Lane Wars",url:"https://herolanewars.com",status:"Alpha",sc:"s-alpha",
+   aud:"P2E Score 1781 (#4 на PlayToEarn)",dau:0,
+   genre:"MOBA / Tower Defense",chain:"Solana",
+   esp:"Высокий",ec:"e-h",ek:"h",
+   tourn:"Не анонсированы",
+   mobile:"Android, iOS",token:"N/A",dev:"N/A",invest:"Не раскрыто",
+   plat:"Mobile, Web, PC",
+   comm:"MOBA + Tower Defense на Solana. #4 P2E Score. Стратегическая глубина."},
+  {block:"B",name:"Elympics",url:"https://www.elympics.ai",status:"Платформа Live",sc:"s-live",
+   aud:"Инфраструктура для Web3 соревнований",dau:0,
+   genre:"Competitive Platform",chain:"N/A",
+   esp:"Очень высокий",ec:"e-vh",ek:"vh",
+   tourn:"All-in-one: build, host, monetize Web3 games",
+   mobile:"Зависит от игры",token:"N/A",dev:"Elympics",invest:"Не раскрыто",
+   plat:"Web, Mobile",
+   comm:"Инфраструктурная платформа для Web3 киберспорта. Zero-sum token economies."},
+  {block:"B",name:"Call of Myth",url:"https://callofmyth.com",status:"Live / Турнир",sc:"s-live",
+   aud:"$1M турнир привлёк внимание",dau:0,
+   genre:"TCG / Card Battler",chain:"Immutable zkEVM",
+   esp:"Высокий",ec:"e-h",ek:"h",
+   tourn:"$1M — крупнейший бесплатный Web3 турнир (окт 2025)",
+   mobile:"N/A",token:"N/A",dev:"N/A",invest:"Не раскрыто",
+   plat:"N/A",
+   comm:"Рекордный $1M бесплатный турнир. Gas-free Immutable zkEVM. Меритократия."},
+];
+
+// Render
+function renderRow(g) {
+  return `<tr data-block="${g.block}" data-ek="${g.ek}" data-name="${g.name.toLowerCase()}" onclick="showModal('${g.name.replace(/'/g,"\\'")}')">
+    <td><a class="game-link" href="${g.url}" target="_blank" onclick="event.stopPropagation()">${g.name}</a></td>
+    <td><span class="pill ${g.sc}">${g.status}</span></td>
+    <td class="small">${g.aud}</td>
+    <td>${g.genre}</td>
+    <td>${g.chain}</td>
+    <td><span class="pill ${g.ec}">${g.esp}</span></td>
+    <td class="small">${g.tourn}</td>
+    <td class="small">${g.comm}</td>
+  </tr>`;
+}
+document.querySelector('#tableA tbody').innerHTML = games.filter(g=>g.block==='A').map(renderRow).join('');
+document.querySelector('#tableB tbody').innerHTML = games.filter(g=>g.block==='B').map(renderRow).join('');
+
+// Filters
+let flt = {block:'all',esports:'all',search:''};
+document.querySelectorAll('.fbtn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const grp=b.dataset.filter, val=b.dataset.val;
+    document.querySelectorAll(`.fbtn[data-filter="${grp}"]`).forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    flt[grp]=val;
+    applyFilters();
+  });
+});
+document.getElementById('searchBox').addEventListener('input',e=>{flt.search=e.target.value.toLowerCase();applyFilters();});
+
+function applyFilters(){
+  document.querySelectorAll('#tableA tbody tr, #tableB tbody tr').forEach(tr=>{
+    let show=true;
+    if(flt.block!=='all'&&tr.dataset.block!==flt.block)show=false;
+    if(flt.esports!=='all'&&tr.dataset.ek!==flt.esports)show=false;
+    if(flt.search&&!tr.dataset.name.includes(flt.search))show=false;
+    tr.classList.toggle('hidden',!show);
+  });
+  document.getElementById('sectionA').style.display=document.querySelectorAll('#tableA tbody tr:not(.hidden)').length?'':'none';
+  document.getElementById('sectionB').style.display=document.querySelectorAll('#tableB tbody tr:not(.hidden)').length?'':'none';
+}
+
+// Collapse
+function toggleSection(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('collapsed');
+  el.querySelector('.section-body').style.display=el.classList.contains('collapsed')?'none':'';
+}
+
+// Sort
+document.querySelectorAll('th[data-col]').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const table=th.closest('table'),tbody=table.querySelector('tbody');
+    const rows=Array.from(tbody.querySelectorAll('tr'));
+    const col=parseInt(th.dataset.col);
+    const dir=th.dataset.sort==='asc'?'desc':'asc';
+    th.parentNode.querySelectorAll('th').forEach(t=>{t.dataset.sort='';t.querySelector('.sort-arrow').textContent='';});
+    th.dataset.sort=dir;
+    th.querySelector('.sort-arrow').textContent=dir==='asc'?'\u25B2':'\u25BC';
+    rows.sort((a,b)=>{
+      const at=a.children[col].textContent.trim(),bt=b.children[col].textContent.trim();
+      return dir==='asc'?at.localeCompare(bt,'ru'):bt.localeCompare(at,'ru');
+    });
+    rows.forEach(r=>tbody.appendChild(r));
+  });
+});
+
+// Modal
+function showModal(name){
+  const g=games.find(x=>x.name===name);if(!g)return;
+  const rows=[
+    ['Название',`<a href="${g.url}" target="_blank" style="color:var(--accent)">${g.name}</a>`],
+    ['Статус',`<span class="pill ${g.sc}">${g.status}</span>`],
+    ['Аудитория',g.aud],['Жанр',g.genre],['Блокчейн',g.chain],
+    ['Киберспорт',`<span class="pill ${g.ec}">${g.esp}</span>`],
+    ['Турниры',g.tourn],['Мобильная версия',g.mobile],
+    ['Токен',g.token],['Разработчик',g.dev],['Инвестиции',g.invest],
+    ['Платформы',g.plat],['Комментарий',g.comm],
+  ];
+  document.getElementById('modalContent').innerHTML=
+    `<h2>${g.name}</h2><p style="color:var(--dim);font-size:13px;margin-bottom:16px">${g.genre} | ${g.chain}</p>`+
+    rows.map(([k,v])=>`<div class="modal-row"><div class="modal-key">${k}</div><div class="modal-val">${v}</div></div>`).join('');
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// Charts
+function drawPie(id,data,colors,labels){
+  const canvas=document.getElementById(id),ctx=canvas.getContext('2d');
+  const dpr=window.devicePixelRatio||1;
+  const w=canvas.parentElement.clientWidth-40,h=200;
+  canvas.width=w*dpr;canvas.height=h*dpr;
+  canvas.style.width=w+'px';canvas.style.height=h+'px';
+  ctx.scale(dpr,dpr);
+  const total=data.reduce((a,b)=>a+b,0),cx=h/2,cy=h/2,r=70,ir=40;
+  let angle=-Math.PI/2;
+  data.forEach((v,i)=>{
+    const slice=(v/total)*Math.PI*2;
+    ctx.beginPath();ctx.arc(cx,cy,r,angle,angle+slice);ctx.arc(cx,cy,ir,angle+slice,angle,true);ctx.closePath();
+    ctx.fillStyle=colors[i];ctx.fill();angle+=slice;
+  });
+  ctx.fillStyle='#e2e8f0';ctx.font='bold 22px Inter,sans-serif';ctx.textAlign='center';
+  ctx.fillText(total,cx,cy+2);ctx.font='10px Inter,sans-serif';ctx.fillStyle='#94a3b8';ctx.fillText('игр',cx,cy+16);
+  const lx=h+20;
+  labels.forEach((l,i)=>{
+    const ly=30+i*24;ctx.fillStyle=colors[i];ctx.beginPath();ctx.arc(lx+5,ly,5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#e2e8f0';ctx.font='12px Inter,sans-serif';ctx.textAlign='left';ctx.fillText(`${l} (${data[i]})`,lx+16,ly+4);
+  });
+}
+
+function drawBars(id,labels,values,colors,fmt){
+  const canvas=document.getElementById(id),ctx=canvas.getContext('2d');
+  const dpr=window.devicePixelRatio||1;
+  const w=canvas.parentElement.clientWidth-40,h=Math.max(200,labels.length*36+20);
+  canvas.width=w*dpr;canvas.height=h*dpr;
+  canvas.style.width=w+'px';canvas.style.height=h+'px';
+  ctx.scale(dpr,dpr);
+  const maxVal=Math.max(...values),barH=22,gap=14,lw=110,bs=lw+10,bmw=w-bs-80;
+  labels.forEach((l,i)=>{
+    const y=10+i*(barH+gap);
+    ctx.fillStyle='#94a3b8';ctx.font='12px Inter,sans-serif';ctx.textAlign='right';ctx.fillText(l,lw,y+barH/2+4);
+    ctx.fillStyle='rgba(255,255,255,0.04)';ctx.beginPath();ctx.roundRect(bs,y,bmw,barH,4);ctx.fill();
+    const bw=Math.max(24,(values[i]/maxVal)*bmw);
+    const gr=ctx.createLinearGradient(bs,0,bs+bw,0);
+    gr.addColorStop(0,colors[i%colors.length]);gr.addColorStop(1,colors[(i+1)%colors.length]);
+    ctx.fillStyle=gr;ctx.beginPath();ctx.roundRect(bs,y,bw,barH,4);ctx.fill();
+    ctx.fillStyle='#e2e8f0';ctx.font='bold 11px Inter,sans-serif';ctx.textAlign='left';
+    ctx.fillText(fmt?fmt(values[i]):values[i].toLocaleString('ru'),bs+bw+6,y+barH/2+4);
+  });
+}
+
+function renderCharts(){
+  const ec=[games.filter(g=>g.ek==='vh').length,games.filter(g=>g.ek==='h').length,games.filter(g=>g.ek==='m').length,games.filter(g=>g.ek==='l').length];
+  drawPie('chartEsports',ec,['#4ade80','#60a5fa','#fbbf24','#f87171'],['Очень высокий','Высокий','Средний','Низкий']);
+
+  const top=games.filter(g=>g.dau>0).sort((a,b)=>b.dau-a.dau).slice(0,7);
+  drawBars('chartAudience',top.map(g=>g.name),top.map(g=>g.dau),
+    ['#6366f1','#22c55e','#f59e0b','#3b82f6','#8b5cf6','#06b6d4','#ef4444'],
+    v=>v>=1000000?(v/1000000).toFixed(0)+'M':v>=1000?(v/1000).toFixed(0)+'K':v.toString());
+
+  const gm={};games.forEach(g=>{const k=g.genre.split('/')[0].split('(')[0].trim();gm[k]=(gm[k]||0)+1;});
+  const gs=Object.entries(gm).sort((a,b)=>b[1]-a[1]);
+  drawPie('chartGenre',gs.map(x=>x[1]),['#6366f1','#22c55e','#f59e0b','#ef4444','#8b5cf6','#06b6d4','#3b82f6','#94a3b8','#ec4899'].slice(0,gs.length),gs.map(x=>x[0]));
+
+  const cm={};games.forEach(g=>{let c=g.chain.split('/')[0].split('(')[0].trim();if(c==='N/A'||c.includes('Web3')||c.includes('metagame'))return;cm[c]=(cm[c]||0)+1;});
+  const cs=Object.entries(cm).sort((a,b)=>b[1]-a[1]);
+  drawBars('chartChain',cs.map(x=>x[0]),cs.map(x=>x[1]),['#6366f1','#ef4444','#3b82f6','#22c55e','#f59e0b','#8b5cf6']);
+}
+
+renderCharts();
+window.addEventListener('resize',renderCharts);
+</script>
 </body>
 </html>
